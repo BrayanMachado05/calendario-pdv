@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cronograma de Visitas PDV</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1 style="text-align: center;">Cronograma de Visitas PDV</h1>
+    </header>
+
+    <section class="controles no-print">
+
+        <select id="filtroZona" onchange="actualizarTodo()">
+            <option value="">Todas las zonas</option>
+        </select>
+
+         <select id="filtroCentro" onchange="actualizarTodo()">
+            <option value="">Todos los centros</option>
+        </select>
+
+        <select id="filtroTipo" onchange="actualizarTodo()">
+            <option value="">Todos los tipos</option>
+        </select>
+
+        <select id="filtroEstado" onchange="actualizarTodo()">
+            <option value="">Todos los estados</option>
+        </select>
+
+        <button onclick="exportar()">Exportar CSV</button>
+
+        <button onclick="toggleDark()">🌙 Modo oscuro</button>
+    </section>
+
+    <section class="dashboard">
+        <div id="dashboard"></div>
+
+        <div class="grafica-box">
+            <h4>Estado de visitas</h4>
+            <canvas id="grafica"></canvas>
+        </div>
+    </section>
+
+    <section class="tabla-container">
+        <h2 class="titulo-seccion">Tabla de Puntos</h2>
+        <table id="tabla">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Centro</th>
+                    <th>Día</th>
+                    <th>PDV</th>
+                    <th>Tipo</th>
+                    <th>Zona</th>
+                    <th>Responsable</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <div class="paginacion">
+            <button onclick="paginaAnterior()">Anterior</button>
+            <span id="pagina">Página 1</span>
+            <button onclick="paginaSiguiente()">Siguiente</button>
+        </div>
+    </section>
+
+    <section class="calendario-box">
+        <h2 class="titulo-seccion" id="tituloCalendario"></h2>
+        <div class="nav-calendario">
+            <button onclick="mesAnterior()">⬅</button>
+            <button onclick="mesSiguiente()">➡</button>
+        </div>
+        <div id="calendario"></div>
+        <div id="detalleDia" class="detalle-dia"></div>
+    </section>
+
+    <!-- PANEL DETALLE FECHA -->
+    <div id="panelDetalle" class="panel-detalle">
+        <div class="panel-header">
+            <h3 id="panelFecha"></h3>
+            <button onclick="cerrarPanel()">✕</button>
+        </div>
+        <div id="panelContenido"></div>
+    </div>
+
+
+    <script src="js/app.js"></script>
+    <script src="js/calendario.js"></script>
+    <script src="js/tabla.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/exportar.js"></script>
+    <script src="js/grafica.js"></script>
+</body>
+
+</html>
